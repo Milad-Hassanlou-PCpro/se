@@ -1,0 +1,63 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActivityBackgroundColor #E2F7F1
+skinparam ActivityBorderColor #007569
+skinparam ActivityDiamondBackgroundColor #FFF2D6
+skinparam ActivityDiamondBorderColor #AD6C11
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#007569>TENDERWATCH    /    ACTIVITY    /    AD-06</color></size>
+Initial alert decision
+end title
+center footer
+
+<b>SRS  0.2</b>
+BR-2   ·   BR-3   ·   BR-4   ·   FR-3.1   ·   AT-1
+AT-2
+end footer
+
+start
+:Evaluate a newly collected notice;
+if (Active account and verified Bale opt-in?) then (yes)
+else (no)
+ #FDE8E1:Skip inactive recipient;
+ stop
+endif
+if (requiredPass and score >= threshold?) then (yes)
+else (no)
+ #FDE8E1:Skip if score is low or mandatory check fails;
+ stop
+endif
+if (Submission deadline known?) then (yes)
+else (unknown)
+ #FFF1CD:Defer initial alert (proposed policy);
+ stop
+endif
+if (Deadline still ahead?) then (yes)
+else (expired)
+ #FDE8E1:Skip expired notice;
+ stop
+endif
+if (First atomic reservation for account and notice?) then (yes)
+ #CCF3E4:Send title, organizer, deadline, score, summary and URL;
+ :Record outcome without blind resend;
+else (duplicate)
+ :Skip previously reserved alert;
+endif
+stop
+@enduml

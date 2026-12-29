@@ -1,0 +1,54 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActivityBackgroundColor #E2F7F1
+skinparam ActivityBorderColor #007569
+skinparam ActivityDiamondBackgroundColor #FFF2D6
+skinparam ActivityDiamondBorderColor #AD6C11
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#007569>TENDERWATCH    /    ACTIVITY    /    AD-02</color></size>
+Ingestion
+end title
+center footer
+
+<b>SRS  0.2</b>
+BR-1   ·   BR-9   ·   BR-10   ·   FR-2.1   ·   AT-1
+AT-4
+end footer
+
+start
+:Select permitted public source and open run;
+repeat
+ :Apply access policy and request interval;
+ :Fetch when permitted;
+repeat while (Transient failure and retry allowed?) is (yes) not (no)
+if (Success?) then (yes)
+ while (Another notice?) is (yes)
+  :Build source-scoped ID or fingerprint;
+  if (New or changed?) then (yes)
+   :Upsert and schedule processing;
+  else (unchanged)
+   :Skip duplicate;
+  endif
+ endwhile (no)
+else (no)
+ :Record isolated failure;
+endif
+:Close run and continue with next source;
+stop
+@enduml

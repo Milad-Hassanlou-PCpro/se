@@ -1,0 +1,62 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-10</color></size>
+Source management
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-3.1   ·   UR-3.2   ·   UR-3.3   ·   FR-3.3   ·   FR-3.3.1
+FR-3.3.2   ·   AT-4
+end footer
+
+hide footbox
+actor Admin
+participant Management
+participant Access
+database Store
+participant Collector
+autonumber "<b>00</b>"
+Admin -> Management : Add, edit source or toggle status
+Management -> Access : Require administrator
+alt allowed
+ Management -> Store : Save validated source
+ opt manual execution enabled and source active
+  Management -> Collector : Request policy-aware run
+ end
+ Management -> Store : Read last run, count and errors
+ Management --> Admin : Source health
+else denied
+ Management --> Admin : Persian error
+end
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #08796F
+skinparam ActorBackgroundColor #E3F7F1
+skinparam RectangleBackgroundColor #F8FAFC
+skinparam RectangleBorderColor #9EAFBF
+skinparam UsecaseBackgroundColor #E3F7F1
+skinparam UsecaseBorderColor #08796F
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#08796F>TENDERWATCH    /    USE CASE    /    UC-02</color></size>
+Guest
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-1.1   ·   UR-1.2   ·   FR-1.1   ·   FR-1.5
+end footer
+
+left to right direction
+actor "Guest" as A0
+rectangle "TenderWatch" {
+  usecase "View introduction and notice count" as U0_0
+  usecase "Register account" as U0_1
+  usecase "Sign in" as U0_2
+}
+A0 -- U0_0
+A0 -- U0_1
+A0 -- U0_2
+@enduml

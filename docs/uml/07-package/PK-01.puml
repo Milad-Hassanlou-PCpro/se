@@ -1,0 +1,58 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam PackageBackgroundColor #EDF1FC
+skinparam PackageBorderColor #375389
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#375389>TENDERWATCH    /    PACKAGE    /    PK-01</color></size>
+Proposed modules
+end title
+center footer
+
+<b>SRS  0.2</b>
+C-5   ·   NFR-M1   ·   NFR-S1
+end footer
+
+package Presentation {}
+package Jobs {}
+package Accounts {}
+package Catalog {}
+package Ingestion {}
+package Scoring {}
+package Messaging {}
+package Domain {}
+package Ports {}
+package Adapters {}
+Presentation ..> Accounts
+Presentation ..> Catalog
+Jobs ..> Ingestion
+Jobs ..> Messaging
+Accounts ..> Scoring
+Catalog ..> Scoring
+Ingestion ..> Scoring
+Scoring ..> Messaging
+Accounts ..> Domain
+Catalog ..> Domain
+Scoring ..> Domain
+Scoring ..> Ports
+Ingestion ..> Ports
+Messaging ..> Ports
+Accounts ..> Ports
+Catalog ..> Ports
+Adapters ..> Ports
+@enduml

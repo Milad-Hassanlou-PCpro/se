@@ -1,0 +1,41 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam StateBackgroundColor #F1EBFC
+skinparam StateBorderColor #69459C
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#69459C>TENDERWATCH    /    STATE MACHINE    /    SM-04</color></size>
+Delivery lifecycle
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-3.1   ·   BR-3   ·   NFR-R2   ·   FR-3.2   ·   BR-5
+AT-1
+end footer
+
+[*] --> Reserved : alert or reminder key won
+Reserved --> Sending : dispatch
+Sending --> Sent : acknowledged
+Sending --> Failed : confirmed failure
+Sending --> Unknown : outcome unclear
+Unknown --> Sent : confirmed later
+Unknown --> Failed : confirmed absent
+Sent --> [*]
+Failed --> [*]
+@enduml

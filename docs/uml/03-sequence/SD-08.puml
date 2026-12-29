@@ -1,0 +1,64 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-08</color></size>
+Initial alert
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-3.1   ·   UR-2.3   ·   UR-2.4   ·   BR-2   ·   BR-3
+BR-4   ·   AT-1   ·   AT-2
+end footer
+
+hide footbox
+participant Scoring
+participant Alerts
+database Store
+participant Bale #FFF0CE
+autonumber "<b>00</b>"
+Scoring -> Alerts : New notice and match
+Alerts -> Store : Read account, Bale settings, match and deadline
+ref over Alerts, Store : AD-06 / eligibility before reservation
+alt eligible
+ Alerts -> Store : Reserve account + notice atomically
+ alt first reservation
+  Alerts -> Bale : Title, organizer, deadline, score, summary and URL
+  Bale --> Alerts : Receipt, failure or unknown
+  Alerts -> Store : Persist delivery outcome
+ else already reserved
+  Alerts -> Alerts : Skip duplicate
+ end
+else ineligible
+ Alerts -> Alerts : Skip
+end
+@enduml

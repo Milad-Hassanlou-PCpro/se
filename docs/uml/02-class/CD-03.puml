@@ -1,0 +1,68 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 60
+skinparam ranksep 82
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F7FAFF
+skinparam ClassHeaderBackgroundColor #E9F3FF
+skinparam ClassBorderColor #21558A
+skinparam ClassFontStyle bold
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#21558A>TENDERWATCH    /    CLASS    /    CD-03</color></size>
+Collection
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-2.1   ·   BR-1   ·   BR-9   ·   BR-10   ·   NFR-M1
+OI-1   ·   FR-3.3.1
+end footer
+
+class Source {
+  id
+  location
+  enabled
+  interval
+}
+class Run {
+  startedAt
+  endedAt
+  status
+  attempts
+  count
+  error
+}
+class Notice {
+  id
+  sourceKey
+  originalText
+  sourceURL
+}
+class Collector {
+  run()
+  upsert()
+}
+interface SourceAdapter {
+  fetch()
+  parse()
+}
+Source "1" -- "0..*" Run
+Source "1" -- "0..*" Notice
+Collector ..> SourceAdapter
+Collector ..> Run
+Collector ..> Source
+@enduml

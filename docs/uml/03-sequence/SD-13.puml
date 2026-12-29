@@ -1,0 +1,64 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-13</color></size>
+Account settings
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-2.1   ·   UR-5.3   ·   FR-1.1   ·   NFR-S1
+end footer
+
+hide footbox
+autonumber "<b>00</b>"
+actor Member
+participant "Web UI" as UI
+participant Accounts
+participant Access
+database Store
+Member -> UI : Edit account or password
+UI -> Accounts : Submit changes for current session
+Accounts -> Access : Check active owner and authorization
+Access --> Accounts : Allow or deny
+alt denied or invalid input
+ Accounts --> UI : Reject without changes
+else valid and authorized
+ opt password change
+  Accounts -> Accounts : Hash new password
+ end
+ Accounts -> Store : Update own account
+ Store --> Accounts : Write result
+ Accounts --> UI : Confirmation or safe error
+end
+UI --> Member : Persian result
+@enduml

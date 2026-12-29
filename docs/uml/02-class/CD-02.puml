@@ -1,0 +1,70 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 60
+skinparam ranksep 82
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F7FAFF
+skinparam ClassHeaderBackgroundColor #E9F3FF
+skinparam ClassBorderColor #21558A
+skinparam ClassFontStyle bold
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#21558A>TENDERWATCH    /    CLASS    /    CD-02</color></size>
+Accounts and preferences
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-1.1   ·   FR-1.2   ·   FR-3.4   ·   BR-7   ·   NFR-S1
+OI-3   ·   A-5   ·   UR-2.2   ·   BR-6
+end footer
+left to right direction
+
+class Account {
+  id
+  role
+  active
+  passwordHash
+  changePassword()
+}
+class Profile {
+  validate()
+  threshold
+}
+class BaleSettings {
+  recipientRef
+  enabled
+}
+class Criterion {
+  dimension
+  valueOrRange
+  required
+  weight
+  evaluate()
+}
+class Plan {
+  limits
+  optional
+}
+class AccessPolicy {
+  authorize()
+}
+AccessPolicy ..> Account
+Account "1" -- "0..1" BaleSettings
+Account "1" -- "0..1" Profile
+Account "0..*" -- "0..1" Plan
+Profile "1" *-- "1..*" Criterion
+@enduml

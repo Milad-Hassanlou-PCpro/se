@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ComponentBackgroundColor #F3EEFF
+skinparam ComponentBorderColor #644799
+skinparam NodeBackgroundColor #F7F6FD
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam CloudBackgroundColor #FFF0CE
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#644799>TENDERWATCH    /    DEPLOYMENT    /    DP-01</color></size>
+Proposed pilot deployment
+end title
+center footer
+
+<b>SRS  0.2</b>
+A-1   ·   A-2   ·   UR-5.2   ·   NFR-R1   ·   NFR-P1
+NFR-P2   ·   C-1   ·   AT-5
+end footer
+
+node "User device" {
+ [Persian RTL client]
+}
+node "Pilot host" {
+ [Interactive service]
+ [Scheduled worker]
+ database "Durable storage" as DB
+}
+cloud "Public sources (1-2)" as Sites
+cloud "Bale" as Bale
+cloud "Optional summarizer" as Model
+[Persian RTL client] --> [Interactive service] : HTTPS
+[Interactive service] --> DB
+[Scheduled worker] --> DB
+[Interactive service] --> Bale : binding check
+[Scheduled worker] --> Sites : permitted access
+[Scheduled worker] --> Bale
+[Scheduled worker] --> Model
+@enduml

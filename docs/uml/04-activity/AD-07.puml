@@ -1,0 +1,49 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActivityBackgroundColor #E2F7F1
+skinparam ActivityBorderColor #007569
+skinparam ActivityDiamondBackgroundColor #FFF2D6
+skinparam ActivityDiamondBorderColor #AD6C11
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#007569>TENDERWATCH    /    ACTIVITY    /    AD-07</color></size>
+Reminder eligibility
+end title
+center footer
+
+<b>SRS  0.2</b>
+BR-5   ·   FR-3.2   ·   UR-2.8   ·   AT-3   ·   OI-4
+end footer
+
+start
+:Start scheduled check;
+while (Another saved record?) is (yes)
+ if (Active recipient, Bale enabled and not rejected?) then (yes)
+  if (Known future submission deadline inside reminder window?) then (yes)
+   if (First reservation for account, notice and window?) then (yes)
+    :Send reminder and record outcome;
+   else (duplicate)
+    :Skip duplicate;
+   endif
+  else (no)
+   :Skip expired, unknown or out of window;
+  endif
+ endif
+endwhile (no)
+stop
+@enduml

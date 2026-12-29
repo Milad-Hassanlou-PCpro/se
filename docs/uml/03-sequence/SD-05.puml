@@ -1,0 +1,70 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-05</color></size>
+Scheduled collection
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-2.1   ·   BR-1   ·   BR-9   ·   BR-10   ·   C-4
+NFR-L1   ·   AT-1   ·   AT-4
+end footer
+
+hide footbox
+participant Scheduler
+participant Collector
+database Store
+participant Adapter
+participant Source #FFF0CE
+participant Processor
+autonumber "<b>00</b>"
+Scheduler -> Collector : Start cycle
+loop each enabled source
+ Collector -> Store : Open run
+ loop permitted attempts until success or final failure
+  Collector -> Adapter : Check access and wait for allowed interval
+  Adapter -> Source : Fetch notices
+  Source --> Adapter : Content or error
+  Adapter --> Collector : Result
+ end
+ alt successful collection
+  Collector -> Store : Upsert by source key and skip duplicates
+  opt new or changed records
+   Collector -> Processor : Process new and changed records
+  end
+ else failure
+  Collector -> Store : Record safe error
+ end
+ Collector -> Store : Close run with time, status and count
+end
+@enduml

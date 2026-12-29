@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #08796F
+skinparam ActorBackgroundColor #E3F7F1
+skinparam RectangleBackgroundColor #F8FAFC
+skinparam RectangleBorderColor #9EAFBF
+skinparam UsecaseBackgroundColor #E3F7F1
+skinparam UsecaseBorderColor #08796F
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#08796F>TENDERWATCH    /    USE CASE    /    UC-01</color></size>
+System boundary
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-1.2   ·   UR-2.5   ·   UR-3.1   ·   UR-4.1   ·   UR-1.1
+UR-2.4   ·   C-3
+end footer
+
+left to right direction
+actor "Guest" as A0
+actor "Member" as A1
+actor "Admin" as A2
+actor "Public source" as A3
+actor "Bale" as A4
+actor "Optional AI" as AI
+rectangle "TenderWatch" {
+  usecase "Register" as U0_0
+  usecase "Browse and track notices" as U1_0
+  usecase "Manage sources and users" as U2_0
+  usecase "Collect notices" as U3_0
+  usecase "Assist summarization" as Summary
+  usecase "Deliver notifications" as U4_0
+}
+A0 -- U0_0
+A1 -- U1_0
+A2 -- U2_0
+A3 -- U3_0
+A4 -- U4_0
+AI -- Summary
+@enduml

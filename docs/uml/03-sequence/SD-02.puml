@@ -1,0 +1,62 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-02</color></size>
+Interest changes
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-1.2   ·   FR-2.4   ·   BR-6   ·   UR-2.2   ·   BR-3
+end footer
+
+hide footbox
+actor Member
+participant Profiles
+database Store
+participant Scoring
+autonumber "<b>00</b>"
+Member -> Profiles : Edit required and preferred criteria
+Profiles -> Profiles : Check owner and at least one valid criterion
+alt valid
+ Profiles -> Store : Save profile
+ Profiles -> Scoring : Recompute for member
+ loop each current notice
+  Scoring -> Store : Read fields
+  Scoring -> Store : Save score, requiredPass and reasons
+ end
+ note over Scoring,Store : Keep tracking and previous alert keys
+ Profiles --> Member : Saved
+else invalid
+ Profiles --> Member : Persian error
+end
+@enduml

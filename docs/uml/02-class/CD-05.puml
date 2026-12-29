@@ -1,0 +1,73 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 60
+skinparam ranksep 82
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F7FAFF
+skinparam ClassHeaderBackgroundColor #E9F3FF
+skinparam ClassBorderColor #21558A
+skinparam ClassFontStyle bold
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#21558A>TENDERWATCH    /    CLASS    /    CD-05</color></size>
+Relevance and tracking
+end title
+center footer
+
+<b>SRS  0.2</b>
+BR-6   ·   FR-1.4   ·   FR-2.4   ·   UR-2.10   ·   FR-1.4.1
+UR-2.5   ·   BR-4   ·   AT-2
+end footer
+left to right direction
+
+class Account {
+  id
+}
+class Notice {
+  id
+}
+class Match {
+  score
+  requiredPass
+  computedAt
+}
+class Tracking {
+  saved
+  status
+}
+class MatchReason {
+  criterion
+  evidenceStatus
+  contribution
+}
+class Feedback {
+  relevant
+  optional
+}
+class Scorer {
+  checkRequired()
+  score()
+}
+Account "1" -- "0..1" Profile
+Profile "1" -- "0..*" Match
+Account "1" -- "0..*" Tracking
+Account "1" -- "0..*" Feedback
+Match "0..*" -- "1" Notice
+Tracking "0..*" -- "1" Notice
+Feedback "0..*" -- "1" Notice
+Scorer ..> Match
+Match "1" *-- "1..*" MatchReason
+@enduml

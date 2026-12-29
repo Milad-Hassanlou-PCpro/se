@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #08796F
+skinparam ActorBackgroundColor #E3F7F1
+skinparam RectangleBackgroundColor #F8FAFC
+skinparam RectangleBorderColor #9EAFBF
+skinparam UsecaseBackgroundColor #E3F7F1
+skinparam UsecaseBorderColor #08796F
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#08796F>TENDERWATCH    /    USE CASE    /    UC-05</color></size>
+External services
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-4.1   ·   UR-4.2   ·   UR-4.3   ·   UR-4.4   ·   FR-3.1
+FR-3.2   ·   A-4   ·   OI-1
+end footer
+
+left to right direction
+actor "Public source" as A0
+actor "Summary provider" as A1
+actor "Bale bot" as A2
+rectangle "TenderWatch" {
+  usecase "Extract fields" as Fields
+  usecase "Match active profiles" as Match
+  usecase "Collect permitted notices" as U0_0
+  usecase "Assist summary (optional)" as U1_0
+  usecase "Send initial match alert" as U2_0
+  usecase "Send deadline reminder" as U2_1
+}
+A0 -- U0_0
+A1 -- U1_0
+A2 -- U2_0
+A2 -- U2_1
+U0_0 ..> Fields : <<include>>
+U2_0 ..> Match : <<extend>>\n[eligible new match]
+@enduml

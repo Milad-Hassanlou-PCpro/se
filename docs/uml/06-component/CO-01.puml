@@ -1,0 +1,67 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ComponentBackgroundColor #E5F4FB
+skinparam ComponentBorderColor #16638A
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#16638A>TENDERWATCH    /    COMPONENT    /    CO-01</color></size>
+Proposed components
+end title
+center footer
+
+<b>SRS  0.2</b>
+NFR-P2   ·   NFR-M1   ·   NFR-S2   ·   FR-2.3   ·   C-1
+OI-1   ·   C-3
+end footer
+
+[Persian RTL web UI] as UI
+[Account and admin services] as Admin
+[Catalog and tracking] as Catalog
+[Access control] as Access
+[Scheduler] as Timer
+[Collector] as Collector
+[Source adapters] as Sources
+[Processing] as Processing
+[Matching] as Matching
+[Notifications] as Messages
+[Public sources] as External #FFF0CE
+[AI provider (optional)] as AI #FFF0CE
+[Bale] as Bale #FFF0CE
+database "Durable store" as DB
+UI --> Admin
+UI --> Catalog
+Admin --> Access
+Catalog --> Access
+Admin --> Matching : profile edit
+Catalog --> DB
+Admin --> DB
+Timer --> Collector
+Collector --> Sources
+Sources --> External : fetch
+Collector --> Processing
+Processing --> AI : summarize
+Processing --> Matching
+Matching --> Messages : new match
+Timer --> Messages : reminders
+Messages --> Bale : deliver
+Processing --> DB
+Matching --> DB
+Collector --> DB
+Messages --> DB
+@enduml

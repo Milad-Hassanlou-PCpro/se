@@ -1,0 +1,41 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam StateBackgroundColor #F1EBFC
+skinparam StateBorderColor #69459C
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#69459C>TENDERWATCH    /    STATE MACHINE    /    SM-02</color></size>
+Collection run
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-2.1   ·   BR-9   ·   BR-10   ·   AT-4
+end footer
+
+[*] --> Waiting
+Waiting --> Failed : access denied
+Waiting --> Fetching : policy allows
+Fetching --> Waiting : retry allowed after delay
+Fetching --> Failed : final error
+Fetching --> Parsing : received
+Parsing --> Completed : count recorded
+Parsing --> Failed : parsing failed
+Failed --> [*]
+Completed --> [*]
+@enduml

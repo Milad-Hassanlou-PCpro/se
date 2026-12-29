@@ -1,0 +1,65 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-04</color></size>
+Personal tracking
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-1.4   ·   UR-2.7   ·   UR-2.10   ·   BR-5   ·   FR-1.4.1
+AT-5   ·   NFR-S1   ·   NFR-R1
+end footer
+
+hide footbox
+actor Member
+participant Tracking
+database Store
+autonumber "<b>00</b>"
+Member -> Tracking : Save notice or change status
+Tracking -> Tracking : Verify active owner
+alt unauthorized
+ Tracking --> Member : Persian access error
+else authorized
+ opt save requested
+  Tracking -> Store : Persist own saved record
+ end
+ opt status change requested
+  Tracking -> Store : Commit own status only
+ end
+opt feedback enabled and submitted
+ Member -> Tracking : Mark relevant or irrelevant
+ Tracking -> Store : Save feedback
+end
+Tracking --> Member : Current personal state
+end
+@enduml

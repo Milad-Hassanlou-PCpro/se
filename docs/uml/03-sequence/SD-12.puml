@@ -1,0 +1,68 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-12</color></size>
+Bale preferences
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-2.3   ·   FR-1.2   ·   OI-2   ·   NFR-S1
+end footer
+
+hide footbox
+autonumber "<b>00</b>"
+actor Member
+participant "Web UI" as UI
+participant Profiles
+participant "Bale adapter" as Gateway
+database Store
+Member -> UI : Edit own notifications
+UI -> Profiles : Submit enabled flag and threshold
+Profiles -> Profiles : Verify owner, active account and range 0..100
+alt invalid or unauthorized
+ Profiles --> UI : Reject without changes
+else disable
+ Profiles -> Store : Disable messages and save threshold
+ Profiles --> UI : Notifications disabled
+else enable
+ Profiles -> Gateway : Check recipient binding (proposed)
+ Gateway --> Profiles : Verified or unavailable
+ alt verified
+  Profiles -> Store : Save recipient reference, opt-in and threshold
+  Profiles --> UI : Enabled
+ else not verified
+  Profiles --> UI : Keep prior settings and show error
+ end
+end
+UI --> Member : Persian result
+@enduml

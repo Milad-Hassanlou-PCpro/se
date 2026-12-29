@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam StateBackgroundColor #F1EBFC
+skinparam StateBorderColor #69459C
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#69459C>TENDERWATCH    /    STATE MACHINE    /    SM-01</color></size>
+Account status
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-3.4   ·   UR-4.4   ·   FR-3.3
+end footer
+
+[*] --> Active : registration
+Active --> Inactive : admin disables
+Inactive --> Active : admin enables
+Inactive : Excluded from new matching
+@enduml

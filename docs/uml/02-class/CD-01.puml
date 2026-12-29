@@ -1,0 +1,76 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 60
+skinparam ranksep 82
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F7FAFF
+skinparam ClassHeaderBackgroundColor #E9F3FF
+skinparam ClassBorderColor #21558A
+skinparam ClassFontStyle bold
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#21558A>TENDERWATCH    /    CLASS    /    CD-01</color></size>
+Domain
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-1.2   ·   FR-1.4   ·   FR-2.4   ·   BR-3   ·   UR-5.2
+AT-5
+end footer
+left to right direction
+
+class Account {
+  id
+  role
+  active
+}
+class Profile {
+  criteria
+  threshold
+}
+class Match {
+  requiredPass
+  reasons
+  score
+  computedAt
+}
+class Notice {
+  id
+  title
+  sourceURL
+}
+class Source {
+  id
+  enabled
+}
+class Tracking {
+  saved
+  status
+}
+class Delivery {
+  kind
+  status
+}
+Account "1" -- "0..1" Profile
+Profile "1" -- "0..*" Match
+Match "0..*" -- "1" Notice
+Source "1" -- "0..*" Notice
+Account "1" -- "0..*" Tracking
+Tracking "0..*" -- "1" Notice
+Account "1" -- "0..*" Delivery
+Delivery "0..*" -- "1" Notice
+@enduml

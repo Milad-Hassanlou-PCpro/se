@@ -1,0 +1,47 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActivityBackgroundColor #E2F7F1
+skinparam ActivityBorderColor #007569
+skinparam ActivityDiamondBackgroundColor #FFF2D6
+skinparam ActivityDiamondBorderColor #AD6C11
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#007569>TENDERWATCH    /    ACTIVITY    /    AD-01</color></size>
+Access decision
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-1.1   ·   UR-5.1   ·   UR-5.3   ·   NFR-U1   ·   NFR-S1
+NFR-S2
+end footer
+
+start
+:Validate input;
+if (Valid?) then (yes)
+ if (Public or authenticated with role and scope?) then (yes)
+  :Execute permitted action;
+ else (no)
+  :Deny without changing data;
+  :Show Persian access error;
+ endif
+else (no)
+ :Show Persian validation error;
+endif
+stop
+@enduml

@@ -1,0 +1,63 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #3054A1
+skinparam ActorBackgroundColor #EAF0FF
+skinparam DatabaseBackgroundColor #DDF6EB
+skinparam NoteBackgroundColor #FFF4D8
+skinparam NoteBorderColor #BD872A
+skinparam ParticipantBackgroundColor #EAF0FF
+skinparam ParticipantBorderColor #3054A1
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #7993AB
+skinparam SequenceGroupBackgroundColor #E1E9F5
+skinparam SequenceGroupBorderColor #879BB3
+skinparam SequenceMessageAlign center
+skinparam maxMessageSize 300
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#3054A1>TENDERWATCH    /    SEQUENCE    /    SD-09</color></size>
+Deadline reminders
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-3.2   ·   UR-2.8   ·   BR-5   ·   AT-3   ·   OI-4
+end footer
+
+hide footbox
+participant Scheduler
+participant Reminders
+database Store
+participant Bale #FFF0CE
+autonumber "<b>00</b>"
+Scheduler -> Reminders : Check configured windows
+Reminders -> Store : Read saved notices
+loop each saved notice
+ Reminders -> Store : Recheck active owner, Bale opt-in and rejection
+ alt eligible and future submission deadline in window
+  Reminders -> Store : Atomically reserve account, notice and window
+  opt reservation won
+   Reminders -> Bale : Send deadline and notice link
+   Bale --> Reminders : Outcome
+   Reminders -> Store : Save outcome
+  end
+ else outside policy
+  Reminders -> Reminders : Skip
+ end
+end
+@enduml

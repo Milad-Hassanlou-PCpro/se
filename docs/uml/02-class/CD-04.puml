@@ -1,0 +1,67 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 60
+skinparam ranksep 82
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F7FAFF
+skinparam ClassHeaderBackgroundColor #E9F3FF
+skinparam ClassBorderColor #21558A
+skinparam ClassFontStyle bold
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#21558A>TENDERWATCH    /    CLASS    /    CD-04</color></size>
+Processing
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-2.2   ·   FR-2.3   ·   BR-8   ·   BR-11   ·   A-3
+AT-3
+end footer
+
+class Notice {
+  originalText
+  sourceURL
+}
+class Fields {
+  title
+  organizer
+  publishedAt
+  documentsUntil
+  submissionDeadline
+  province
+  amount
+  currencyUnit
+}
+class Summary {
+  text
+  method
+}
+class Processor {
+  normalize()
+  extract()
+  standardizeDate()
+}
+class Summarizer {
+  generate()
+  fallback()
+}
+Notice "1" -- "0..1" Fields
+Notice "1" -- "0..1" Summary
+Processor ..> Fields
+Processor ..> Summarizer
+Summarizer ..> Summary
+@enduml

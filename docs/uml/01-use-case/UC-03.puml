@@ -1,0 +1,60 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActorBorderColor #08796F
+skinparam ActorBackgroundColor #E3F7F1
+skinparam RectangleBackgroundColor #F8FAFC
+skinparam RectangleBorderColor #9EAFBF
+skinparam UsecaseBackgroundColor #E3F7F1
+skinparam UsecaseBorderColor #08796F
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#08796F>TENDERWATCH    /    USE CASE    /    UC-03</color></size>
+Member
+end title
+center footer
+
+<b>SRS  0.2</b>
+UR-2.1   ·   UR-2.2   ·   UR-2.3   ·   UR-2.4   ·   UR-2.5
+UR-2.6   ·   UR-2.7   ·   UR-2.8   ·   UR-2.9   ·   UR-2.10
+end footer
+
+left to right direction
+actor "Member" as A0
+rectangle "TenderWatch" {
+  usecase "Manage account and password" as U0_0
+  usecase "Set required and preferred criteria" as U0_1
+  usecase "Set threshold and Bale preferences" as U0_2
+  usecase "Sort matches and inspect reasons" as U0_3
+  usecase "Filter by score or deadline" as Filter
+  usecase "Inspect original and summary" as U0_4
+  usecase "Save and track a notice" as U0_5
+  usecase "Receive alerts and reminders" as U0_6
+  usecase "Give feedback (optional)" as U0_7
+  usecase "View plan (optional)" as U0_8
+}
+A0 -- U0_0
+A0 -- U0_1
+A0 -- U0_2
+A0 -- U0_3
+A0 -- U0_4
+A0 -- U0_5
+A0 -- U0_6
+A0 -- U0_7
+A0 -- U0_8
+A0 -- Filter
+@enduml

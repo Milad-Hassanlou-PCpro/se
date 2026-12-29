@@ -1,0 +1,46 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #172E48
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #435E7D
+skinparam ArrowFontSize 13
+skinparam ArrowFontColor #243F5B
+skinparam RoundCorner 12
+skinparam Padding 6
+skinparam nodesep 38
+skinparam ranksep 44
+skinparam ActivityBackgroundColor #E2F7F1
+skinparam ActivityBorderColor #007569
+skinparam ActivityDiamondBackgroundColor #FFF2D6
+skinparam ActivityDiamondBorderColor #AD6C11
+skinparam TitleFontSize 20
+skinparam TitleFontColor #142E49
+skinparam FooterFontColor #53677D
+skinparam FooterFontSize 11
+title
+<size:12><color:#007569>TENDERWATCH    /    ACTIVITY    /    AD-04</color></size>
+Summary fallback
+end title
+center footer
+
+<b>SRS  0.2</b>
+FR-2.3   ·   C-2   ·   A-4   ·   NFR-R2   ·   AT-6
+end footer
+
+start
+if (Lightweight model enabled?) then (yes)
+ :Request short Persian summary;
+ if (Usable reply?) then (yes)
+  :Use model output;
+ else (failure)
+  :Select opening sentences;
+ endif
+else (no)
+ :Select opening sentences;
+endif
+:Save summary with method and source link;
+stop
+@enduml
